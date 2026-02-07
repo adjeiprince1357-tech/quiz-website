@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Review Marks</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        if (localStorage.getItem("role") !== "teacher") {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+
+<body>
+    <div class="glass-card">
+        <h2>Student Results</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody id="results"></tbody>
+        </table>
+    </div>
+
+    <script>
+        function loadResults() {
+            fetch("/get-results")
+                .then(res => res.json())
+                .then(results => {
+                    const tbody = document.getElementById("results");
+                    tbody.innerHTML = "";
+                    results.forEach(r => {
+                        const tr = document.createElement("tr");
+                        tr.innerHTML = `<td>${r.name}</td><td>${r.subject}</td><td>${r.score}</td>`;
+                        tbody.appendChild(tr);
+                    });
+                });
+        }
+
+        window.onload = loadResults;
+    </script>
+</body>
+
+</html>

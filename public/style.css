@@ -1,0 +1,201 @@
+/* ================= BODY & ANIMATED BACKGROUND ================= */
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Background image with dark overlay */
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('mybackground.jpg') no-repeat center center fixed;
+    background-size: cover;
+    animation: backgroundMove 60s linear infinite;
+
+    color: #fff;
+}
+
+/* Background floating animation */
+@keyframes backgroundMove {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 50px 50px;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+/* ================= GLASS CARD ================= */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    /* semi-transparent glass */
+    backdrop-filter: blur(10px);
+    /* frosted effect */
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    padding: 40px;
+    text-align: center;
+    width: 400px;
+    max-width: 90%;
+    transition: all 0.3s ease;
+}
+
+/* ================= INPUTS & SELECTS ================= */
+input,
+select {
+    padding: 10px;
+    margin: 10px 0;
+    width: 90%;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+}
+
+.glass-select {
+    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* ================= BUTTONS ================= */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.3);
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+button:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* ================= HEADINGS ================= */
+h2 {
+    margin-bottom: 20px;
+}
+
+/* ================= MINI CARDS (QUESTION PREVIEW) ================= */
+.mini-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+    color: #fff;
+    animation: fadeIn 0.5s ease-in-out;
+    transition: all 0.3s ease;
+}
+
+/* Mini-card hover floating effect */
+.mini-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= TABLE (REVIEW PAGE) ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+th {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+td:last-child {
+    font-weight: bold;
+}
+
+/* ================= LINKS ================= */
+a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ================= RESPONSIVE / MOBILE STYLES ================= */
+@media (max-width: 600px) {
+
+    /* Glass card smaller and centered */
+    .glass-card {
+        width: 95%;
+        padding: 25px;
+    }
+
+    /* Inputs, selects, buttons full width */
+    input,
+    select,
+    button {
+        width: 95%;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    /* Headings smaller */
+    h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    /* Mini cards smaller and more compact */
+    .mini-card {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    /* Table adjustments */
+    table th,
+    table td {
+        font-size: 12px;
+        padding: 6px;
+    }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="glass-card">
+        <h2>Teacher Dashboard</h2>
+
+        <select id="subject" class="glass-select">
+            <option>Math</option>
+            <option>English</option>
+            <option>Science</option>
+        </select>
+
+        <input type="text" id="question" placeholder="Enter question">
+        <input type="text" id="answer" placeholder="Enter answer">
+
+        <button onclick="addQuestion()">Add Question</button>
+        <button onclick="clearQuestions()">Clear Questions for Subject</button>
+
+        <div id="questionPreview"></div>
+    </div>
+
+    <script src="teacherScript.js"></script>
+    <script>
+        // Check role
+        if (localStorage.getItem("role") !== "teacher") {
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glass-card">
+        <h2>Login</h2>
+        <select id="roleSelect" class="glass-select">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select><br>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script>
+        function login() {
+            const role = document.getElementById("roleSelect").value;
+            localStorage.setItem("role", role);
+            if (role === "teacher") window.location.href = "teacher.html";
+            else window.location.href = "student.html";
+        }
+    </script>
+</body>
+
+</html>

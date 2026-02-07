@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="glass-card">
+        <h2>Student Quiz</h2>
+
+        <input type="text" id="studentName" placeholder="Enter your name">
+
+        <select id="studentSubject" class="glass-select">
+            <option>Math</option>
+            <option>English</option>
+            <option>Science</option>
+        </select>
+
+        <button onclick="loadQuestions()">Load Questions</button>
+
+        <div id="quiz"></div>
+
+        <button onclick="submitQuiz()">Submit Quiz</button>
+
+        <div id="scoreCard" style="margin-top:20px;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Check role
+        if (localStorage.getItem("role") !== "student") {
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+
+</html>
